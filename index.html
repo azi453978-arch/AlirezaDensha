@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Densha | Alireza</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{background-color:#050510;color:#fff;overflow-x:hidden;}
+header{position:fixed;top:0;left:0;width:100%;background:rgba(0,0,0,0.7);backdrop-filter:blur(10px);z-index:999;display:flex;justify-content:space-between;align-items:center;padding:10px 40px;}
+header img{height:50px;}
+nav a{color:#fff;margin:0 15px;text-decoration:none;font-size:16px;transition:0.3s;}
+nav a:hover{color:#F0A0FF;}
+section{padding:100px 20px;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#home{background:linear-gradient(180deg,#0a0a20,#050510);}
+#home h1{font-size:48px;color:#00bfff;text-shadow:0 0 10px #00bfff;}
+#home p{font-size:20px;margin-top:15px;color:#ccc;max-width:600px;}
+#about,#projects,#contact{background:#0a0a20;}
+.title{font-size:32px;margin-bottom:30px;color:#FF00FF;text-shadow:0 0 10px #FF00FF;}
+.card{background:rgba(255,255,255,0.05);border-radius:10px;padding:20px;width:300px;margin:10px;box-shadow:0 0 15px rgba(255,0,255,0.2);}
+.projects-container{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px;}
+footer{background:#000;padding:20px;text-align:center;font-size:14px;color:#aaa;}
+.lang-toggle{position:fixed;bottom:20px;right:20px;background:#FF00FF;color:#fff;border:none;border-radius:50px;padding:10px 20px;cursor:pointer;transition:0.3s;}
+.lang-toggle:hover{background:#00bfff;}
+</style>
+</head>
+<body>
+<header>
+    <img src="assets/logo.webp" alt="Alireza Logo">
+    <nav>
+        <a href="#home">خانه</a>
+        <a href="#about">درباره</a>
+        <a href="#projects">پروژه‌ها</a>
+        <a href="#contact">تماس</a>
+    </nav>
+</header>
+
+<section id="home">
+    <h1>Alireza Densha</h1>
+    <p>مالک کانال انیمیشن‌سازی <b>Spuared Media</b> و کمپانی برنامه‌نویسی <b>Densha</b></p>
+</section>
+
+<section id="about">
+    <div class="title">درباره من / About Me</div>
+    <p>من علیرضا هستم، مهندس کامپیوتر و خالق Densha و Spuared Media. هدف من توسعه‌ی تجربه‌های دیجیتال خلاقانه و گیمینگ با کیفیت بالا است.</p>
+    <p>شماره سفارشات: <b>09390483207</b> | شناسه کمپانی: <b>06358989</b></p>
+</section>
+
+<section id="projects">
+    <div class="title">پروژه‌ها / Projects</div>
+    <div class="projects-container">
+        <div class="card">Spuared Media - Animation Studio</div>
+        <div class="card">Densha Programming - Software Solutions</div>
+        <div class="card">Laylat al-Mabit - Game Project</div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="title">Contact / تماس</div>
+    <p>برای همکاری یا سفارش پروژه می‌توانید با شماره بالا تماس بگیرید.</p>
+</section>
+
+<footer>
+© 2025 Densha | Designed by Alireza Densha
+</footer>
+<button class="lang-toggle" onclick="toggleLang()">EN/FA</button>
+<script>
+let currentLang='fa';
+const textElements={
+    'fa':{
+        'home':'خانه','about':'درباره','projects':'پروژه‌ها','contact':'تماس','aboutTitle':'درباره من / About Me','projectsTitle':'پروژه‌ها / Projects','contactTitle':'تماس / Contact',
+        'aboutText':'من علیرضا هستم، مهندس کامپیوتر و خالق Densha و Spuared Media. هدف من توسعهٔ تجربه‌های دیجیتال خلاقانه و گیمینگ با کیفیت بالا است.',
+        'projects': ['Spuared Media - استودیو انیمیشن','Densha Programming - راهکارهای نرم‌افزاری','Laylat al-Mabit - پروژه بازی'],
+        'contactText':'برای همکاری یا سفارش پروژه می‌توانید با شماره بالا تماس بگیرید.'
+    },
+    'en':{
+        'home':'Home','about':'About','projects':'Projects','contact':'Contact','aboutTitle':'About Me','projectsTitle':'Projects','contactTitle':'Contact',
+        'aboutText':'I'm Alireza, a computer engineer and creator of Densha & Spuared Media. My goal is to build creative high-quality digital and gaming experiences.',
+        'projects': ['Spuared Media - Animation Studio','Densha Programming - Software Solutions','Laylat al-Mabit - Game Project'],
+        'contactText':'For collaborations or project orders, contact the number above.'
+    }
+};
+function toggleLang(){
+    currentLang=currentLang==='fa'?'en':'fa';
+    const t=textElements[currentLang];
+    document.querySelectorAll('nav a')[0].textContent=t.home;
+    document.querySelectorAll('nav a')[1].textContent=t.about;
+    document.querySelectorAll('nav a')[2].textContent=t.projects;
+    document.querySelectorAll('nav a')[3].textContent=t.contact;
+    document.querySelector('#about .title').textContent=t.aboutTitle;
+    document.querySelector('#projects .title').textContent=t.projectsTitle;
+    document.querySelector('#contact .title').textContent=t.contactTitle;
+    document.querySelectorAll('#projects .card').forEach((el,i)=>el.textContent=t.projects[i]);
+    document.querySelector('#about p').textContent=t.aboutText;
+    document.querySelector('#contact p').textContent=t.contactText;
+}
+</script>
+</body>
+</html>
